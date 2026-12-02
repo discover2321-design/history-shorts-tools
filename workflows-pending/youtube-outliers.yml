@@ -1,0 +1,58 @@
+name: YouTube 아웃라이어 수집
+
+# 구독자 대비 조회수가 터진 소형 채널을 모아 output/ 에 남깁니다.
+# 준비: Settings → Secrets and variables → Actions 에 YOUTUBE_API_KEY 등록
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 21 * * *"   # 매일 06:30 (한국시간)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-outliers
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 설정 미리보기
+        run: python3 scripts/youtube_outliers.py --dry-run
+
+      - name: 아웃라이어 수집
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/youtube_outliers.py
+
+      - name: 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output
+          if git diff --cached --quiet; then
+            echo "새 결과가 없어 커밋을 건너뜁니다."
+          else
+            git commit -m "chore: 유튜브 아웃라이어 $(date -u +%Y-%m-%d) 결과"
+            git push
+          fi
+
+      - name: 결과 파일 올리기
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-outliers
+          path: output/
+          retention-days: 30
+          if-no-files-found: warn

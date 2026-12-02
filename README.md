@@ -11,6 +11,11 @@ GitHub Actions에서 매일 자동으로 돌고, 외부 패키지 없이 파이�
 두 워크플로는 **키가 없으면 실패하지 않고** 안내 문구만 남기고 정상 종료합니다.
 키를 등록하는 순간부터 자동 수집이 시작됩니다.
 
+> **지금 상태 (2026-12-02)**: 워크플로 파일 2개는 저장소를 만든 Pickle GitHub 앱에 `workflows` 권한이 없어
+> 아직 `.github/workflows/` 에 올라가지 않았습니다. 같은 파일을 `workflows-pending/` 에 넣어 두었으니,
+> 아래 [워크플로 설치(한 번만)](#워크플로-설치한-번만) 순서대로 옮기면 자동 실행이 켜집니다.
+> 키가 없어도 워크플로는 실패하지 않으므로, 순서는 워크플로 → 키 어느 쪽이 먼저여도 됩니다.
+
 ---
 
 ## 빠른 시작 (키 2개 등록)
@@ -132,13 +137,28 @@ python3 scripts/fetch_gov24.py --max-detail-checks 0 --conditions ""
 ## 폴더 구조
 
 ```
-.github/workflows/youtube-outliers.yml   유튜브 수집 워크플로
-.github/workflows/gov24-benefits.yml     보조금24 수집 워크플로
+.github/workflows/youtube-outliers.yml   유튜브 수집 워크플로 (설치 후)
+.github/workflows/gov24-benefits.yml     보조금24 수집 워크플로 (설치 후)
+workflows-pending/                       위 두 파일의 사본 (설치 전 임시 보관)
 config/outliers.json                     검색어·기준 설정
 scripts/youtube_outliers.py              유튜브 아웃라이어 수집기
 scripts/fetch_gov24.py                   보조금24 수집기
 output/                                  실행 결과 (자동 커밋)
 ```
+
+## 워크플로 설치 (한 번만)
+
+`workflows-pending/` 의 두 파일을 `.github/workflows/` 로 옮기면 GitHub Actions 가 인식합니다.
+웹 화면에서 파일을 **이름만 바꿔** 옮기는 방법입니다(내용 복사·붙여넣기 불필요).
+
+1. <https://github.com/discover2321-design/history-shorts-tools/blob/main/workflows-pending/youtube-outliers.yml> 열기
+2. 오른쪽 위 **⋯ → Edit file** (연필 아이콘)
+3. 맨 위 파일 이름 칸의 `youtube-outliers.yml` 을 `.github/workflows/youtube-outliers.yml` 로 고치고 **Commit changes**
+4. `gov24-benefits.yml` 도 같은 방법으로 `.github/workflows/gov24-benefits.yml` 로 옮기기
+5. `workflows-pending/` 폴더는 지워도 됩니다
+
+옮긴 뒤 **Actions** 탭에 두 워크플로가 보이면 성공입니다. 이어서 **Settings → Secrets and variables → Actions**
+에서 `YOUTUBE_API_KEY`, `GOV24_API_KEY` 를 등록하면 매일 자동 수집이 시작됩니다.
 
 ## 문제 해결
 
