@@ -1,0 +1,23 @@
+{
+  "region_code": "KR",
+  "relevance_language": "ko",
+  "published_within_days": 365,
+  "max_results_per_query": 25,
+  "max_video_seconds": 120,
+  "queries": [
+    "역사 쇼츠",
+    "한국사 미스터리",
+    "삼국시대",
+    "조선 역사",
+    "역사 몰랐던 사실",
+    "역사 이야기",
+    "전쟁사"
+  ],
+  "thresholds": {
+    "max_subscribers": 50000,
+    "min_median_views": 75000,
+    "min_multiple": 10,
+    "max_channel_age_days": 365,
+    "min_sample_size": 4
+  }
+}
