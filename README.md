@@ -1,17 +1,18 @@
 # history-shorts-tools
 
-역사 쇼츠 채널(**삼남매아빠의 이야기창고**) 운영을 돕는 자동 수집 도구 2종입니다.
-GitHub Actions에서 매일 자동으로 돌고, 외부 패키지 없이 파이썬 표준 라이브러리만 씁니다.
+역사 쇼츠 채널(**삼남매아빠의 이야기창고**) 운영을 돕는 자동 수집 도구 3종입니다.
+GitHub Actions에서 자동으로 돌고, 외부 패키지 없이 파이썬 표준 라이브러리만 씁니다.
 
 | 도구 | 하는 일 | 결과물 | 필요 키 |
 | --- | --- | --- | --- |
 | ① 유튜브 아웃라이어 수집 | 구독자 대비 조회수가 터진 **소형 역사 채널** 발굴 | `output/youtube_outliers_날짜.csv`·`.md` | `YOUTUBE_API_KEY` |
 | ② 보조금24 혜택 수집 | 정부24 공공서비스에 **새로 등록된 혜택** 중 다자녀·취학 자녀 조건 | `output/gov24_latest.json`·`.md` | `GOV24_API_KEY` |
+| ③ 최근 30일 훅·포맷 수집 | 최근 30일 **화제가 된 역사 주제와 제목 패턴**을 45초 쇼츠 훅·구성으로 정리 | `data/trending_hooks.md`·`.json` | **없음** |
 
-두 워크플로는 **키가 없으면 실패하지 않고** 안내 문구만 남기고 정상 종료합니다.
+세 워크플로는 **키가 없으면 실패하지 않고** 안내 문구만 남기고 정상 종료합니다(③은 키가 아예 필요 없습니다).
 키를 등록하는 순간부터 자동 수집이 시작됩니다.
 
-> **지금 상태 (2026-12-02)**: 워크플로 파일 2개는 저장소를 만든 Pickle GitHub 앱에 `workflows` 권한이 없어
+> **지금 상태 (2026-12-04)**: 워크플로 파일은 저장소를 만든 Pickle GitHub 앱에 `workflows` 권한이 없어
 > 아직 `.github/workflows/` 에 올라가지 않았습니다. 같은 파일을 `workflows-pending/` 에 넣어 두었으니,
 > 아래 [워크플로 설치(한 번만)](#워크플로-설치-한-번만) 순서대로 옮기면 자동 실행이 켜집니다.
 > 키가 없어도 워크플로는 실패하지 않으므로, 순서는 워크플로 → 키 어느 쪽이 먼저여도 됩니다.
@@ -124,41 +125,86 @@ python3 scripts/fetch_gov24.py --max-detail-checks 0 --conditions ""
 
 ---
 
+## ③ 최근 30일 급상승 훅·포맷 수집 (키 불필요)
+
+### 무엇을 하나
+
+최근 30일 동안 세상이 실제로 반응한 역사 주제를 모아, 우리 채널 45초 쇼츠에 바로 쓸
+**훅 문장 구조와 포맷**으로 바꿔 `data/trending_hooks.md` 에 정리합니다. 유료 API 키가 필요 없습니다.
+
+| 소스 | 가져오는 것 | 비고 |
+| --- | --- | --- |
+| 구글 뉴스 RSS (`when:30d`) | 한국사·삼국시대·역사 미스터리·역사 드라마 기사 제목 | 한국어, 사실상 항상 동작 |
+| 한국어 위키백과 문서 조회수 | 30일 일별 조회를 합산해 많이 읽힌 역사 인물·사건 + 최근 7일 급증 배수 | Wikimedia REST, 키 없음 |
+| Reddit `r/history`·`r/AskHistorians`·`r/korea` | 최근 30일 top 글(추천·댓글) | **데이터센터 IP에서 403으로 막히는 경우가 있음** — 실패해도 계속 진행 |
+| Hacker News (Algolia) | 최근 30일 AI·테크 화제글 | 참고용 |
+
+### 결과 읽는 법
+
+`data/trending_hooks.md`
+
+1. **이번 주 포맷 요약** — 이번 후보에서 많이 나온 훅 패턴(질문형·반전·가정·인물·전쟁·목록)과 45초 기본 구성,
+   한 주 2편 추천 조합.
+2. **상위 추천 3~5건** — 항목마다 원문 링크, 출처·지표(조회수·추천·검색 노출), 한국어 1줄 요약,
+   포맷 패턴, **45초 쇼츠 적용안**(0~3초 훅부터 엔드카드까지 초 단위 구성).
+3. **더 볼 만한 후보** — 상위에 못 든 후보 링크.
+4. **소스 상태** — 이번 실행에서 어느 소스가 성공/실패했는지.
+
+> 주의: 여기 적힌 '적용안'은 **편집 구조 제안**입니다. 사료·사실 확인은 원문으로 하고,
+> 채널 원칙(정통 사료 교차 검증·열린 결말·물음표 0개)에 맞춰 다시 쓰세요.
+
+### 실행 옵션
+
+```bash
+python3 scripts/fetch_trending_hooks.py                        # 최근 30일, 상위 5건
+python3 scripts/fetch_trending_hooks.py --days 7 --top 3       # 최근 7일만
+python3 scripts/fetch_trending_hooks.py --no-reddit            # Reddit 시도 생략(빠름)
+```
+
+검색어·서브레딧·위키 키워드·소스 가중치는 `config/trending_sources.json` 에서 고칩니다.
+
+---
+
 ## 자동 실행 일정
 
 | 워크플로 | 시각(KST) | cron(UTC) |
 | --- | --- | --- |
 | YouTube 아웃라이어 수집 | 매일 06:30 | `30 21 * * *` |
 | 보조금24 혜택 수집 | 매일 07:10 | `10 22 * * *` |
+| 최근 30일 훅·포맷 수집 | 매주 월요일 07:30 | `30 22 * * 0` |
 
-결과는 `output/` 에 커밋되어 저장소에서 바로 볼 수 있고, Actions 실행마다 아티팩트로도 30일 보관됩니다.
-자동 커밋은 `github-actions[bot]` 이름으로 올라가며, `output/` 밖의 파일은 건드리지 않습니다.
+결과는 `output/`·`data/` 에 커밋되어 저장소에서 바로 볼 수 있고, Actions 실행마다 아티팩트로도 30일 보관됩니다.
+자동 커밋은 `github-actions[bot]` 이름으로 올라가며, `output/`·`data/` 밖의 파일은 건드리지 않습니다.
 
 ## 폴더 구조
 
 ```
-.github/workflows/youtube-outliers.yml   유튜브 수집 워크플로 (설치 후)
-.github/workflows/gov24-benefits.yml     보조금24 수집 워크플로 (설치 후)
-workflows-pending/                       위 두 파일의 사본 (설치 전 임시 보관)
-config/outliers.json                     검색어·기준 설정
-scripts/youtube_outliers.py              유튜브 아웃라이어 수집기
-scripts/fetch_gov24.py                   보조금24 수집기
-output/                                  실행 결과 (자동 커밋)
+.github/workflows/youtube-outliers.yml    유튜브 수집 워크플로 (설치 후)
+.github/workflows/gov24-benefits.yml      보조금24 수집 워크플로 (설치 후)
+.github/workflows/weekly-trending-hooks.yml  30일 훅·포맷 워크플로 (설치 후)
+workflows-pending/                        위 세 파일의 사본 (설치 전 임시 보관)
+config/outliers.json                      검색어·기준 설정
+config/trending_sources.json              30일 훅·포맷 수집 설정
+scripts/youtube_outliers.py               유튜브 아웃라이어 수집기
+scripts/fetch_gov24.py                    보조금24 수집기
+scripts/fetch_trending_hooks.py           30일 훅·포맷 수집기
+output/                                   실행 결과 (자동 커밋)
+data/                                     30일 훅·포맷 결과 (자동 커밋)
 ```
 
 ## 워크플로 설치 (한 번만)
 
-`workflows-pending/` 의 두 파일을 `.github/workflows/` 로 옮기면 GitHub Actions 가 인식합니다.
+`workflows-pending/` 의 파일을 `.github/workflows/` 로 옮기면 GitHub Actions 가 인식합니다.
 웹 화면에서 파일을 **이름만 바꿔** 옮기는 방법입니다(내용 복사·붙여넣기 불필요).
 
 1. <https://github.com/discover2321-design/history-shorts-tools/blob/main/workflows-pending/youtube-outliers.yml> 열기
 2. 오른쪽 위 **⋯ → Edit file** (연필 아이콘)
 3. 맨 위 파일 이름 칸의 `youtube-outliers.yml` 을 `.github/workflows/youtube-outliers.yml` 로 고치고 **Commit changes**
-4. `gov24-benefits.yml` 도 같은 방법으로 `.github/workflows/gov24-benefits.yml` 로 옮기기
+4. `gov24-benefits.yml` → `.github/workflows/gov24-benefits.yml`, `weekly_trending_hooks.yml` → `.github/workflows/weekly_trending_hooks.yml` 도 같은 방법으로 옮기기
 5. `workflows-pending/` 폴더는 지워도 됩니다
 
-옮긴 뒤 **Actions** 탭에 두 워크플로가 보이면 성공입니다. 이어서 **Settings → Secrets and variables → Actions**
-에서 `YOUTUBE_API_KEY`, `GOV24_API_KEY` 를 등록하면 매일 자동 수집이 시작됩니다.
+옮긴 뒤 **Actions** 탭에 워크플로가 보이면 성공입니다. 이어서 **Settings → Secrets and variables → Actions**
+에서 `YOUTUBE_API_KEY`, `GOV24_API_KEY` 를 등록하면 매일 자동 수집이 시작됩니다(30일 훅·포맷은 키 없이 바로 동작).
 
 ## 문제 해결
 
@@ -169,6 +215,8 @@ output/                                  실행 결과 (자동 커밋)
 | `응답이 JSON이 아닙니다` | 보조금24 활용신청 미승인 또는 잘못된 키. 포털에서 승인 상태 확인 |
 | 결과가 0건 | 기준이 빡빡함 → `config/outliers.json` 의 `min_multiple`·`min_median_views` 낮추기 |
 | 결과 커밋이 안 됨 | 저장소 Settings → Actions → Workflow permissions 가 **Read and write** 인지 확인 |
+| `소스 상태` 에 Reddit 403 | GitHub Actions IP가 Reddit에 막힌 것. 나머지 소스로 문서는 정상 생성됨(무시 가능) |
+| 훅·포맷 결과가 너무 적음 | `config/trending_sources.json` 의 `wikipedia.min_total_views` 낮추기, `news_queries` 추가 |
 
 ## 라이선스
 

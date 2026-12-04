@@ -1,0 +1,36 @@
+{
+  "days": 30,
+  "top": 5,
+  "news_queries": [
+    "한국사 when:{days}d",
+    "역사 미스터리 when:{days}d",
+    "삼국시대 when:{days}d",
+    "조선 역사 when:{days}d",
+    "역사 드라마 when:{days}d",
+    "역사적 사실 when:{days}d"
+  ],
+  "reddit_subreddits": ["history", "AskHistorians", "korea"],
+  "reddit_limit": 40,
+  "wikipedia": {
+    "project": "ko.wikipedia",
+    "min_total_views": 5000,
+    "keywords": [
+      "역사", "조선", "고려", "신라", "백제", "고구려", "삼국", "가야", "발해",
+      "왕조", "왕", "대왕", "전쟁", "대첩", "반란", "침략", "독립", "항일",
+      "일제", "임진", "병자", "문무", "세종", "이순신", "정조", "태조", "연개소문",
+      "김춘추", "유신", "사건", "사료", "유물", "발굴", "고분", "궁궐", "왕릉"
+    ],
+    "exclude_keywords": ["위키백과:", "특수:", "포털:", "파일:", "분류:", "틀:"]
+  },
+  "hackernews": {
+    "queries": ["history", "AI"],
+    "min_points": 120,
+    "top": 2
+  },
+  "source_weights": {
+    "wikipedia": 1.0,
+    "gnews": 0.9,
+    "reddit": 0.8,
+    "hn": 0.55
+  }
+}

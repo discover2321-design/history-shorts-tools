@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-04 16:29 KST",
+  "window_days": 30,
+  "sources": {
+    "gnews": "6/6개 검색어 성공",
+    "wikipedia": "28/30일 수집 · 후보 9건",
+    "reddit": "0/3개 서브레딧 성공 · 후보 0건 · 실패 r/history HTTPError 403, r/AskHistorians HTTPError 403, r/korea HTTPError 403",
+    "hn": "2/2개 검색 성공 · 후보 52건"
+  },
+  "recommended": [
+    {
+      "title": "[유석재의 돌발史전 2.0] 연개소문은 왜 김춘추를 풀어 줬나? - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQmt4VjBRRndacF8xRUhpVUVoQmEyNUgtU3NzZHY1Q0QzOXBOMGU2LWNCQTl5MU1ubFFlcXBpcy1GYmk4by05M2V0Z0x5aGZHTFdFSlVpdkgtRDF2Z3NBd21MWmhwSVo3cFAxRXRaTzBiY1cxUUhadTQ2bjhvenY4alBRMGthWjFFc1FqcDN2UDVNQjVz?oc=5",
+      "source": "gnews",
+      "published": "2026-11-28",
+      "patterns": [
+        "question"
+      ],
+      "one_line": "연개소문은 왜 김춘추를 풀어 줬나?",
+      "hook_idea": "0~3초 질문을 그대로 던지기 — \"연개소문은 왜 김춘추를 풀어 줬나?\" / 3~12초 우리가 배운 통설 1문장 / 12~28초 사료·숫자(핵심 숫자 1개(연도·병력·기간))로 통설 흔들기 / '그런데 말입니다' 정적 0.6초 / 28~42초 답을 미룬 열린 결말 / 42~45초 이지선다 댓글 질문",
+      "score": 0.855,
+      "meta": {
+        "queries": [
+          "역사 미스터리"
+        ]
+      }
+    },
+    {
+      "title": "삼국 중 가장 약했던 신라는 어떻게 통일했을까? | 삼국시대 5분 정리 - YouTube",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE56WUxiZUtNTmo1bGpqcFM1TGkydDRhdkdyUDFUSE1OdzFZdGY3bDRfN1AwbzN3ekhFUzZlSW5pMDRMQQ?oc=5",
+      "source": "gnews",
+      "published": "2026-11-20",
+      "patterns": [
+        "question"
+      ],
+      "one_line": "삼국 중 가장 약했던 신라는 어떻게 통일했을까?",
+      "hook_idea": "0~3초 질문을 그대로 던지기 — \"삼국 중 가장 약했던 신라는 어떻게 통일했을까?\" / 3~12초 우리가 배운 통설 1문장 / 12~28초 사료·숫자(핵심 숫자 1개(연도·병력·기간))로 통설 흔들기 / '그런데 말입니다' 정적 0.6초 / 28~42초 답을 미룬 열린 결말 / 42~45초 이지선다 댓글 질문",
+      "score": 0.7923,
+      "meta": {
+        "queries": [
+          "삼국시대"
+        ]
+      }
+    },
+    {
+      "title": "진도 오산리 유적, 23년 만의 본격 발굴… 청동기 고인돌 10기·삼국시대 주거지 16기 확인 - 더 타임즈 진도",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB3S05VbEstZzgybm4xYWJQbmtCMnJvX0VTTmk2azV3NW1CM25nSWI0OGFJY2hlWldMTmtjQzYwVk5BOHN0R1ZMbjFJWDYtZ0gwLWJlRl9vMHRKcE9jcXNCRHd4dHIyY1NLWlZJSUs1SQ?oc=5",
+      "source": "gnews",
+      "published": "2026-11-27",
+      "patterns": [],
+      "one_line": "진도 오산리 유적, 23년 만의 본격 발굴… 청동기 고인돌 10기·삼국시대 주거지 16기 확인",
+      "hook_idea": "0~3초 결과·장면 하나로 시작 — \"진도 오산리 유적, 23년 만의 본격 발굴… 청동기 고인돌 …\" / 3~12초 인물·시대·배경 1문장 / 12~28초 사료 근거와 숫자(23년·10) / 28~40초 통설과 다른 지점 1개 / 40~45초 \"여러분은 어떻게 생각하시나요\" 열린 질문 + 구독",
+      "score": 0.7877,
+      "meta": {
+        "queries": [
+          "삼국시대"
+        ]
+      }
+    },
+    {
+      "title": "태종무열왕",
+      "url": "https://ko.wikipedia.org/wiki/%ED%83%9C%EC%A2%85%EB%AC%B4%EC%97%B4%EC%99%95",
+      "source": "wikipedia",
+      "published": "",
+      "patterns": [],
+      "one_line": "위키백과 '태종무열왕' 문서가 이번 달 79,938회 읽혔습니다 — (최근 7일 7,269회) 꾸준히 찾는 주제입니다.",
+      "hook_idea": "0~3초 \"태종무열왕\" 이름만 띄우고 30일 조회수 그래프 보여주기 / 3~12초 이 인물을 우리가 아는 한 문장 / 12~28초 사료 속 결정적 장면 1개(원문 인용) / 28~40초 '왜 이번 달 다시 검색됐나' — 드라마·기사·유적 발굴 연결 / 40~45초 열린 질문 + 구독",
+      "score": 0.6965,
+      "meta": {
+        "views_total": 79938,
+        "views_7d": 7269,
+        "spike": 0.328666379650981
+      }
+    },
+    {
+      "title": "문무왕",
+      "url": "https://ko.wikipedia.org/wiki/%EB%AC%B8%EB%AC%B4%EC%99%95",
+      "source": "wikipedia",
+      "published": "",
+      "patterns": [],
+      "one_line": "위키백과 '문무왕' 문서가 이번 달 69,334회 읽혔습니다 — (최근 7일 9,135회) 꾸준히 찾는 주제입니다.",
+      "hook_idea": "0~3초 \"문무왕\" 이름만 띄우고 30일 조회수 그래프 보여주기 / 3~12초 이 인물을 우리가 아는 한 문장 / 12~28초 사료 속 결정적 장면 1개(원문 인용) / 28~40초 '왜 이번 달 다시 검색됐나' — 드라마·기사·유적 발굴 연결 / 40~45초 열린 질문 + 구독",
+      "score": 0.6428,
+      "meta": {
+        "views_total": 69334,
+        "views_7d": 9135,
+        "spike": 0.4985963221980432
+      }
+    }
+  ],
+  "ai_reference": [
+    {
+      "title": "Anthropic’s Nasdaq debut",
+      "url": "https://www.reuters.com/business/finance/anthropics-historic-debut-put-ais-promise-peril-wall-st-test-2026-11-19/",
+      "points": 1148
+    },
+    {
+      "title": "AI made self-hosting fun again",
+      "url": "https://janlukas.blog/posts/ai-self-hosting",
+      "points": 1181
+    }
+  ]
+}
