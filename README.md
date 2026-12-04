@@ -181,7 +181,7 @@ python3 scripts/fetch_trending_hooks.py --no-reddit            # Reddit 시도 �
 ```
 .github/workflows/youtube-outliers.yml    유튜브 수집 워크플로 (설치 후)
 .github/workflows/gov24-benefits.yml      보조금24 수집 워크플로 (설치 후)
-.github/workflows/weekly-trending-hooks.yml  30일 훅·포맷 워크플로 (설치 후)
+.github/workflows/weekly_trending_hooks.yml  30일 훅·포맷 워크플로 (설치 후)
 workflows-pending/                        위 세 파일의 사본 (설치 전 임시 보관)
 config/outliers.json                      검색어·기준 설정
 config/trending_sources.json              30일 훅·포맷 수집 설정
